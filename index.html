@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inscripción 2026 I26</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <main class="container no-print">
+      <header>
+        <h1>Inscripción 2026 I26</h1>
+        <p>Listado de alumnos inscriptos por carrera</p>
+      </header>
+
+      <section class="panel no-print" id="dataPanel">
+        <div id="dataUploadContent">
+          <h2>Cargar datos</h2>
+
+          <div class="grid-two">
+            <label>
+              Subir archivo XLSX/CSV
+              <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" />
+            </label>
+
+            <div class="sheet-loader">
+              <label for="sheetUrl">O pegar link de Google Sheet</label>
+              <input
+                id="sheetUrl"
+                type="url"
+                placeholder="https://docs.google.com/spreadsheets/d/.../edit?gid=..."
+                value="https://docs.google.com/spreadsheets/d/1ZK8Yonl95GSq6ne2KQoBHB0FZD2DyPdV/edit?gid=2012586677#gid=2012586677"
+              />
+              <button id="loadSheetBtn" type="button">Cargar desde link</button>
+            </div>
+          </div>
+
+          <p class="hint">
+            Si la hoja no trae encabezados claros, se usa este orden: Orden, Nombre y apellido, DNI, Fecha nac.,
+            Teléfono, Email, Dirección, Ciudad, Título secundario, Año egreso y Carrera.
+          </p>
+        </div>
+
+        <div id="dataLoadedSummary" hidden class="data-loaded-bar">
+          <span id="loadedStatusText"></span>
+          <button id="changeDataBtn" type="button" class="btn-small">Modificar origen de datos</button>
+        </div>
+
+        <p id="status" role="status" style="margin-top: 10px;">Esperando datos...</p>
+      </section>
+
+      <section class="panel no-print" id="controls" hidden>
+        <h2>Filtros</h2>
+        <div class="grid-three">
+          <label>
+            Buscar
+            <input id="searchInput" type="search" placeholder="Nombre, DNI..." />
+          </label>
+          <label>
+            Filtrar carrera
+            <select id="careerFilter"></select>
+          </label>
+          <div class="actions" style="gap: 8px; flex-direction: column;">
+            <button id="printBtn" type="button">Imprimir filtrada</button>
+            <button id="printAllBtn" type="button" style="background: linear-gradient(135deg, #f59e0b, #d97706);">Imprimir TODAS</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="summaryPanel" hidden>
+        <h2>Cantidad por carrera</h2>
+        <div id="summaryCards" class="cards"></div>
+      </section>
+
+      <section class="panel" id="tablePanel" hidden>
+        <h2>Alumnos</h2>
+        <div class="table-wrap">
+          <table id="studentsTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div id="printArea" class="print-only"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
